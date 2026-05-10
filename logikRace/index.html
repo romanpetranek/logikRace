@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARES TERRA | Galactic Mission Control</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="noise-overlay"></div> <nav class="navbar">
+    <div class="logo">ARES <span>TERRA</span></div>
+    <div class="nav-links">
+        <button class="nav-btn active">КАЛЬКУЛЯТОР</button>
+        <button class="nav-btn">МОНІТОРИНГ</button>
+        <button class="nav-btn">БАЗА ДАНИХ</button>
+    </div>
+</nav>
+
+<main class="container">
+    <header class="hero-v2">
+        <span class="eyebrow">MARS COLONIZATION PROTOCOL</span>
+        <h1>MISSION DEPLOYMENT</h1>
+        <p>Оберіть свій статус у наступній фазі освоєння Марса. Кожен рівень забезпечує різний ступінь залученості.</p>
+    </header>
+
+    <div class="mission-grid">
+        <div class="card" onclick="selectMission('CIVILIAN', 450000)">
+            <div class="tag">RANK: 01 // ORBITAL</div>
+            <h3>CIVILIAN</h3>
+            <p class="desc">14 днів підготовки, орбітальний політ та тур станцією.</p>
+            <div class="price">$450,000</div>
+            <button class="action-btn">ОБРАТИ ПАКЕТ</button>
+        </div>
+
+        <div class="card" onclick="selectMission('RESEARCHER', 850000)">
+            <div class="tag">RANK: 02 // LABS</div>
+            <h3>RESEARCHER</h3>
+            <p class="desc">Повний доступ до лабораторій Gateway на 1 місяць.</p>
+            <div class="price">$850,000</div>
+            <button class="action-btn">ОБРАТИ ПАКЕТ</button>
+        </div>
+
+        <div class="card premium" onclick="selectMission('PIONEER', 2400000)">
+            <div class="tag">RANK: 03 // SURFACE</div>
+            <h3>PIONEER</h3>
+            <p class="desc">Десантація на поверхню, власний модуль та довічна резиденція.</p>
+            <div class="price">$2,400,000</div>
+            <button class="action-btn">ОБРАТИ ПАКЕТ</button>
+        </div>
+
+        <div class="card premium" onclick="selectMission('COMMANDER', 5000000)">
+            <div class="tag">RANK: 04 // HUB</div>
+            <h3>COMMANDER</h3>
+            <p class="desc">Управління сектором бази та координація місій PIONEER.</p>
+            <div class="price">$5,000,000</div>
+            <button class="action-btn">ОБРАТИ ПАКЕТ</button>
+        </div>
+    </div>
+
+    <section class="monitoring">
+        <div class="container-small">
+            <div class="mon-header">СИСТЕМНИЙ МОНІТОРИНГ // LIVE_DATA</div>
+            <div class="mon-grid">
+                <div class="mon-item">O2_LEVEL: 98.4%</div>
+                <div class="mon-item">RAD_LEVEL: <span class="mon-low">LOW</span></div>
+                <div class="mon-item">FUEL: 75T (Ready)</div>
+                <div class="mon-item">TEMP: -63°C</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="configurator" class="form-section">
+        <div class="form-container">
+            <h2>КОНФІГУРАТОР ЗАЯВКИ</h2>
+            <div class="form-grid">
+                <div class="input-wrap">
+                    <label>Кількість колоністів</label>
+                    <input type="number" id="pax" value="1" min="1" oninput="calculate()">
+                </div>
+                <div class="input-wrap">
+                    <label>Ім'я для маніфесту</label>
+                    <input type="text" id="userName" placeholder="Введіть повне ім'я">
+                </div>
+                <div class="input-wrap full">
+                    <label>Статус вибору місії</label>
+                    <input type="text" id="missionDisplay" placeholder="AWAITING SELECTION..." readonly>
+                </div>
+            </div>
+            
+            <div class="total-wrap">
+                <div class="total-info">
+                    <div class="total-label">Орієнтовна вартість:</div>
+                    <div id="total-val">$0</div>
+                </div>
+                <button class="launch-btn" id="confirmBtn" onclick="confirmProtocol()">ІНІЦІЮВАТИ ЗАПУСК</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
